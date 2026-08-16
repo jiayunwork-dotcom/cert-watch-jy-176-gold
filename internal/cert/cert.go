@@ -59,7 +59,7 @@ func LoadCert(path string, warnDays int) (CertInfo, error) {
 	} else {
 		// Fall back to treating the whole file as DER.
 		if _, err := x509.ParseCertificate(data); err != nil {
-			return CertInfo{}, nil
+			return CertInfo{}, fmt.Errorf("no CERTIFICATE found in %q", path)
 		}
 		der = data
 	}
